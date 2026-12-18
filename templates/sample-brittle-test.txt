@@ -1,0 +1,28 @@
+// Sample brittle E2E test & failure log for auditing and healing
+import { test, expect } from '@playwright/test';
+
+test('checkout flow with brittle selectors', async ({ page }) => {
+  await page.goto('https://example.com/checkout');
+
+  await page.locator('div.mx-auto > form > div:nth-child(1) > input').fill('Alex Rivera');
+  await page.locator('div.mx-auto > form > div:nth-child(2) > input').fill('alex@example.com');
+  await page.locator('.px-3.py-1.bg-slate-200.hover\\:bg-slate-300.rounded').click();
+  await page.locator('#checkout-form > div:nth-child(6) > label > input[type="checkbox"]').check();
+  await page.locator('button.w-full.bg-indigo-600.hover\\:bg-indigo-700.text-white').click();
+
+  await expect(page.locator('//div[@id="confirmation"]/h2[1]')).toBeVisible();
+});
+
+/*
+Failure Log:
+Error: locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('.px-3.py-1.bg-slate-200.hover\\:bg-slate-300.rounded')
+  - waiting for element to be visible, enabled and stable
+  - selector resolved to 0 elements (class changed to bg-zinc-200)
+
+Error: locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('div.mx-auto > form > div:nth-child(1) > input')
+  - element not found after layout wrapper refactor
+*/

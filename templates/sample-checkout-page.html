@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout - Example Store</title>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <header class="border-b bg-white px-6 py-4">
+    <nav aria-label="Primary Navigation">
+      <a href="/cart" data-testid="nav-cart-link">Back to Cart</a>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-2xl p-6">
+    <h1>Express Checkout</h1>
+
+    <form id="checkout-form" action="/api/checkout" method="post" data-testid="checkout-form">
+      <div class="mb-4">
+        <label for="full-name">Full Name</label>
+        <input id="full-name" name="fullName" type="text" required placeholder="Alex Rivera" />
+      </div>
+
+      <div class="mb-4">
+        <label for="email">Email Address</label>
+        <input id="email" name="email" type="email" required placeholder="alex@example.com" />
+      </div>
+
+      <div class="mb-4">
+        <label for="shipping-method">Shipping Method</label>
+        <select id="shipping-method" name="shippingMethod" data-testid="shipping-select">
+          <option value="standard">Standard (3-5 days)</option>
+          <option value="express">Express (1-2 days)</option>
+        </select>
+      </div>
+
+      <div class="mb-4">
+        <input id="promo-code" name="promoCode" type="text" placeholder="Promo code" />
+        <button type="button" class="px-3 py-1 bg-slate-200 hover:bg-slate-300 rounded">Apply</button>
+      </div>
+
+      <div class="mb-4">
+        <label for="order-notes">Order Notes</label>
+        <textarea id="order-notes" name="orderNotes" rows="3"></textarea>
+      </div>
+
+      <div class="mb-4">
+        <label>
+          <input type="checkbox" name="acceptTerms" required />
+          I agree to the Terms of Service
+        </label>
+      </div>
+
+      <button type="submit" data-testid="submit-order-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-lg">
+        Complete Order
+      </button>
+    </form>
+  </main>
+</body>
+</html>

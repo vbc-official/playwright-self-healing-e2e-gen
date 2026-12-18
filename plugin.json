@@ -1,0 +1,23 @@
+{
+  "name": "playwright-self-healing-e2e-gen",
+  "version": "1.0.0",
+  "description": "Generate Role-First Playwright TS specs, audit brittle selectors, and heal locators. | Sinh spec Playwright Role-First, kiểm tra selector dễ vỡ và phục hồi locator.",
+  "author": "VBC",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "keywords": [
+    "playwright",
+    "e2e",
+    "testing",
+    "self-healing",
+    "role-first",
+    "locators",
+    "page-object-model",
+    "typescript",
+    "accessibility",
+    "kiem-thu-tu-dong"
+  ],
+  "skills": [
+    "skills/playwright-self-healing-e2e-gen"
+  ]
+}
